@@ -8,6 +8,7 @@ const asset = (filename: string) => {
 };
 
 const Assets = {
+	Bellwether: asset('bellwether.svg'),
 	CampGilgal: asset('camp-gilgal.png'),
 	CapstoneFellowship: asset('capstone-fellowship.png'),
 	CloudflareWorkers: asset('cloudflare-workers.svg'),
