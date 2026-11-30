@@ -6,6 +6,28 @@ import globe from 'svelte-awesome/icons/globe';
 
 const items: Array<Project> = [
 	{
+		slug: 'bellwether',
+		color: '#D2AE66',
+		description:
+			"Bellwether is a finance AI chat: ask about a stock and it answers with a live candlestick chart, the day's biggest movers and news briefings, drawn as interactive cards inside the conversation. It began as the chat app I built at Lightray Technologies, and I revived it in 2026 as a public demo on a current stack.",
+		shortDescription:
+			'A finance AI chat that answers with live stock charts, market movers and news briefings.',
+		links: [{ to: 'https://bellwether.alfredm.me/', label: 'Website', newTab: true, icon: globe }],
+		logo: Assets.Bellwether,
+		name: 'Bellwether',
+		skills: getSkills(
+			'nextjs',
+			'ts',
+			'ai-sdk',
+			'neon',
+			'drizzle',
+			'postgresql',
+			'tailwindcss',
+			'vercel'
+		),
+		type: 'Web Application'
+	},
+	{
 		slug: 'stresstest',
 		color: '#3b82f6',
 		description:
