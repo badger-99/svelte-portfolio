@@ -58,6 +58,7 @@ A few details:
 			'A finance AI chat that answers with live stock charts, market movers and news briefings.',
 		links: [{ to: 'https://bellwether.alfredm.me/', label: 'Website', newTab: true, icon: globe }],
 		logo: Assets.Bellwether,
+		preview: '/previews/bellwether.png',
 		name: 'Bellwether',
 		skills: getSkills(
 			'nextjs',
