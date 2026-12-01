@@ -12,11 +12,23 @@
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 	import Muted from '#lib/components/typography/muted.svelte';
+	import { resolve } from '$app/paths';
+	import { ArrowRight } from '@lucide/svelte';
 
 	const { project }: { project: Project } = $props();
+
+	// A project with a `description` has its own page at /projects/[slug].
+	const href = $derived(
+		project.description ? resolve('/projects/[slug]', { slug: project.slug }) : undefined
+	);
 </script>
 
-<FancyCard color={project.color} class="flex h-full flex-col">
+<!--
+	Stretched link (same as experience-card): when the project has a page, the title link's ::after
+	layer covers the whole card, so a tap anywhere opens it. The link buttons and skill badges sit
+	above that layer with `relative z-10`.
+-->
+<FancyCard color={project.color} class="relative flex h-full flex-col">
 	<CardHeader class="flex w-full flex-col gap-4 space-y-1.5 p-6 pb-0">
 		<Avatar.Root class="size-10">
 			<Avatar.Fallback>
@@ -28,15 +40,29 @@
 			<CardTitle class="h-auto min-w-0 flex-1 overflow-x-hidden">
 				<Tooltip.Provider>
 					<Tooltip.Root>
-						<Tooltip.Trigger class="w-full truncate text-left leading-normal">
-							{project.name}
-						</Tooltip.Trigger>
+						{#if href}
+							<Tooltip.Trigger>
+								{#snippet child({ props })}
+									<a
+										{...props}
+										{href}
+										class="block w-full truncate text-left leading-normal after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+									>
+										{project.name}
+									</a>
+								{/snippet}
+							</Tooltip.Trigger>
+						{:else}
+							<Tooltip.Trigger class="w-full truncate text-left leading-normal">
+								{project.name}
+							</Tooltip.Trigger>
+						{/if}
 						<Tooltip.Content>{project.name}</Tooltip.Content>
 					</Tooltip.Root>
 				</Tooltip.Provider>
 			</CardTitle>
 			{#each project.links as link (link.to)}
-				<ButtonLink {link} />
+				<div class="relative z-10"><ButtonLink {link} /></div>
 			{/each}
 		</div>
 		<Separator />
@@ -53,8 +79,17 @@
 		<Muted>Stack:</Muted>
 		<div class="flex flex-row flex-wrap items-center gap-2">
 			{#each project.skills as skill (skill.slug)}
-				<SkillBadge {skill} />
+				<div class="relative z-10"><SkillBadge {skill} /></div>
 			{/each}
 		</div>
+		{#if href}
+			<!-- Visual cue only: the stretched title link already makes the whole card open the page. -->
+			<span
+				aria-hidden="true"
+				class="mt-auto flex flex-row items-center gap-1 pt-2 text-sm font-medium text-foreground"
+			>
+				Read more <ArrowRight class="size-4" />
+			</span>
+		{/if}
 	</CardContent>
 </FancyCard>

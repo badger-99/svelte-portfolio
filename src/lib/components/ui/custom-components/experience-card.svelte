@@ -17,6 +17,7 @@
 	import calendarO from 'svelte-awesome/icons/calendarO';
 	import clockO from 'svelte-awesome/icons/clockO';
 	import { resolve } from '$app/paths';
+	import { ArrowRight } from '@lucide/svelte';
 
 	const { experience }: { experience: Experience } = $props();
 
@@ -104,6 +105,13 @@
 					<div class="relative z-10"><SkillBadge {skill} /></div>
 				{/each}
 			</div>
+			<!-- Visual cue only: the stretched title link already makes the whole card open the page. -->
+			<span
+				aria-hidden="true"
+				class="flex flex-row items-center gap-1 text-sm font-medium text-foreground"
+			>
+				Read more <ArrowRight class="size-4" />
+			</span>
 		</div>
 	</CardContent>
 </FancyCard>
