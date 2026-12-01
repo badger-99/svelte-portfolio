@@ -112,17 +112,35 @@
 			no-repeat right 40% / 40% var(--bg-img);
 	}
 
-	.card:hover {
-		transform: perspective(1000px) rotateX(var(--rot-x)) rotateY(var(--rot-y)) scale(1.01);
-		border-color: var(--border-color);
+	/* Mouse and trackpad: the glow follows the pointer and the card tilts towards it. Gated on
+	   `hover: hover` so a tap on a touch screen doesn't leave a card stuck mid-tilt. */
+	@media (hover: hover) {
+		.card:hover {
+			transform: perspective(1000px) rotateX(var(--rot-x)) rotateY(var(--rot-y)) scale(1.01);
+			border-color: var(--border-color);
+		}
+
+		.card-color:hover {
+			background-color: var(--bg-color);
+			background-image: radial-gradient(
+				circle at var(--drop-x) var(--drop-y),
+				var(--drop-color),
+				transparent
+			);
+		}
 	}
 
-	.card-color:hover {
-		background-color: var(--bg-color);
-		background-image: radial-gradient(
-			circle at var(--drop-x) var(--drop-y),
-			var(--drop-color),
-			transparent
-		);
+	/* Touch screens can't hover, so the glow stays on, fixed at the top centre (there is no
+	   pointer to follow), and the card doesn't tilt. Keyed to the device, not the screen width,
+	   so a tablet in landscape gets it too. */
+	@media (hover: none) {
+		.card {
+			border-color: var(--border-color);
+		}
+
+		.card-color {
+			background-color: var(--bg-color);
+			background-image: radial-gradient(circle at 50% 0%, var(--drop-color), transparent);
+		}
 	}
 </style>
