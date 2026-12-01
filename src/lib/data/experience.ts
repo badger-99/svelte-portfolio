@@ -71,6 +71,10 @@ When the Vercel AI SDK team paused development of \`ai/rsc\`, I migrated the cha
 ## Beyond the app
 
 I spotted the need for a tool that adds MCP (Model Context Protocol) servers to VS Code, taught myself extension development, and built a working prototype.
+
+## Bellwether (2026)
+
+In October 2026 the company handed the code over to me, and I revived it as [Bellwether](/projects/bellwether), a public demo on a current stack.
 		`,
 		contract: ContractType.FullTime,
 		type: 'Software Development',
