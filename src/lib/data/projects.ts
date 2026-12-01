@@ -20,7 +20,7 @@ Bellwether is a finance AI chat: ask about a stock and it answers with a live ca
 
 ## Where it came from
 
-It began as the chat app I built at [Lightray Technologies](/experience/lightray-tech) when I was the only developer there. It was the front end for the company's own finance language model, so it was designed to work with any model behind it. In October 2026 the company handed the code over to me, and in late November I revived it as a public demo, currently running on DeepSeek.
+It began as the chat app I built at [Lightray Technologies](/experience/lightray-tech), the front end for the company's own finance language model, so it was designed to work with any model behind it. In October 2026 the company handed the code over to me, and in late November I revived it as a public demo, currently running on DeepSeek.
 
 ## What it does
 
