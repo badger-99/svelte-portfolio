@@ -61,6 +61,12 @@ export interface Project<S extends string = string> extends Item<S> {
 	color: Color;
 	type: string;
 	skills: Array<Skill<S>>;
+	/**
+	 * Link-preview image for the project's page (LinkedIn, Slack, WhatsApp): a path under
+	 * `static/`, e.g. `/previews/bellwether.png`. Use a 1.91:1 image (1200×630, or 2400×1260 for
+	 * sharpness). Without it, previews still get the project's name and short description.
+	 */
+	preview?: string;
 }
 
 export interface Experience<S extends string = string> extends Project<S> {
